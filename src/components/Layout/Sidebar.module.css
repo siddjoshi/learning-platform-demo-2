@@ -1,0 +1,100 @@
+.sidebar {
+  width: var(--sidebar-width);
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border-default);
+  background: var(--color-bg-default);
+  padding: var(--space-4);
+}
+
+.progressSection {
+  margin-bottom: var(--space-5);
+}
+
+.progressLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
+}
+
+.progressBarTrack {
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-full);
+  height: 6px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: var(--color-accent-emphasis);
+  transition: width var(--transition-normal);
+}
+
+.progressText {
+  font-size: var(--font-size-xs);
+  color: var(--color-fg-muted);
+  margin-top: var(--space-1);
+}
+
+.lessonLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  margin-bottom: var(--space-1);
+}
+
+.lessonLink:hover {
+  background: var(--color-bg-subtle);
+}
+
+.lessonLinkActive {
+  background: var(--color-accent-subtle);
+}
+
+.statusComplete {
+  color: var(--color-success-fg);
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.statusIncomplete {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border-default);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lessonInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lessonTitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-default);
+}
+
+.lessonTitleActive {
+  color: var(--color-accent-fg);
+}
+
+.lessonDuration {
+  font-size: var(--font-size-xs);
+  color: var(--color-fg-muted);
+}

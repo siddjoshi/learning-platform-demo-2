@@ -1,0 +1,79 @@
+.lessonHeader h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-fg-default);
+}
+
+.lessonDescription {
+  font-size: var(--font-size-md);
+  color: var(--color-fg-muted);
+  margin-top: var(--space-2);
+}
+
+.stepSection {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-top: var(--space-5);
+  position: relative;
+}
+
+.stepCompleted {
+  border-left: 3px solid var(--color-success-fg);
+  background: var(--color-bg-subtle);
+}
+
+.stepHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepHeader h3 {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.completedIndicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-success-fg);
+  font-size: var(--font-size-sm);
+}
+
+.stepContent {
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-default);
+  line-height: var(--line-height-relaxed);
+  margin-top: var(--space-3);
+}
+
+.codeBlockWrapper {
+  margin-top: var(--space-4);
+}
+
+.exerciseBox {
+  background: var(--color-accent-subtle);
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.exerciseLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-fg);
+}
+
+.exercisePrompt {
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-2);
+}
+
+.hintText {
+  font-style: italic;
+  color: var(--color-fg-muted);
+  margin-top: var(--space-2);
+}
