@@ -1,0 +1,167 @@
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-5);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-muted);
+  margin-bottom: var(--space-6);
+  transition: color var(--transition-fast);
+}
+
+.backLink:hover {
+  color: var(--color-accent-fg);
+  text-decoration: none;
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-fg-default);
+  margin-bottom: var(--space-2);
+}
+
+.subtitle {
+  font-size: var(--font-size-md);
+  color: var(--color-fg-muted);
+  margin-bottom: var(--space-8);
+}
+
+/* Summary tracker area */
+.trackerSection {
+  margin-bottom: var(--space-8);
+}
+
+/* Encouraging message */
+.encouragement {
+  background: var(--color-accent-subtle);
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-8);
+  font-size: var(--font-size-md);
+  color: var(--color-fg-default);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.encouragementIcon {
+  font-size: var(--font-size-xl);
+  flex-shrink: 0;
+}
+
+/* Course progress cards */
+.coursesHeading {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-default);
+  margin-bottom: var(--space-4);
+}
+
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.courseCard {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: box-shadow var(--transition-fast);
+}
+
+.courseCard:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cardIcon {
+  font-size: var(--font-size-xl);
+}
+
+.cardTitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-default);
+}
+
+.cardStatus {
+  font-size: var(--font-size-xs);
+  color: var(--color-fg-subtle);
+}
+
+.cardActions {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Reset area */
+.resetSection {
+  border-top: 1px solid var(--color-border-muted);
+  padding-top: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.resetHeading {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-default);
+  margin-bottom: var(--space-2);
+}
+
+.resetDesc {
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* Empty state */
+.emptyState {
+  text-align: center;
+  padding: var(--space-10) var(--space-5);
+  border: 2px dashed var(--color-border-muted);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-8);
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: var(--space-3);
+  display: block;
+}
+
+.emptyTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-default);
+  margin-bottom: var(--space-2);
+}
+
+.emptyText {
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-muted);
+  margin-bottom: var(--space-5);
+}
+
+@media (max-width: 768px) {
+  .courseGrid {
+    grid-template-columns: 1fr;
+  }
+}
