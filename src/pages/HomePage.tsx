@@ -40,7 +40,7 @@ export default function HomePage() {
 
       <div className={styles.statsBar}>
         <span className={styles.stat}>
-          <span className={styles.statIcon}>📚</span> {allCourses.length} Report
+          <span className={styles.statIcon}>📚</span> {allCourses.length} report
         </span>
         <span className={styles.stat}>
           <span className={styles.statIcon}>📝</span> {totalLessons} Sections
