@@ -2,15 +2,15 @@ import { useParams, Link } from 'react-router-dom';
 import { allCourses } from '../data/courses';
 import { useProgress } from '../hooks/useProgress';
 import { useCourse } from '../hooks/useCourse';
-import Badge from '../components/common/Badge';
-import Button from '../components/common/Button';
-import ProgressBar from '../components/Progress/ProgressBar';
+import { Badge } from '../components/common/Badge';
+import { Button } from '../components/common/Button';
+import { ProgressBar } from '../components/Progress/ProgressBar';
 import styles from './CoursePage.module.css';
 
 export default function CoursePage() {
   const { courseId } = useParams<{ courseId: string }>();
   const { progress, getCompletionPercent } = useProgress();
-  const { course } = useCourse(allCourses, courseId);
+  const { course, courseProgress } = useCourse(allCourses, courseId);
 
   if (!course) {
     return (
@@ -26,7 +26,7 @@ export default function CoursePage() {
     );
   }
 
-  const percent = getCompletionPercent(course.id);
+  const percent = getCompletionPercent(course.id, courseProgress);
   const completedSteps = progress.completedSteps[course.id] ?? [];
   const lastLessonId = progress.lastAccessed[course.id];
   const hasStarted = percent > 0;

@@ -6,7 +6,7 @@ import { useCourse } from '../hooks/useCourse';
 import Sidebar from '../components/Layout/Sidebar';
 import LessonView from '../components/Course/LessonView';
 import StepNavigator from '../components/Course/StepNavigator';
-import Button from '../components/common/Button';
+import { Button } from '../components/common/Button';
 import styles from './LessonPage.module.css';
 
 export default function LessonPage() {

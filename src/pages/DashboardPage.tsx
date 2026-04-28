@@ -3,19 +3,23 @@ import { Link } from 'react-router-dom';
 import { allCourses } from '../data/courses';
 import { useProgress } from '../hooks/useProgress';
 import ProgressTracker from '../components/Progress/ProgressTracker';
-import ProgressBar from '../components/Progress/ProgressBar';
-import Button from '../components/common/Button';
+import { ProgressBar } from '../components/Progress/ProgressBar';
+import { Button } from '../components/common/Button';
 import styles from './DashboardPage.module.css';
+
+function getTotalSteps(course: { lessons: { steps: unknown[] }[] }): number {
+  return course.lessons.reduce((sum, l) => sum + l.steps.length, 0);
+}
 
 export default function DashboardPage() {
   const { progress, resetProgress, getCompletionPercent } = useProgress();
   const [confirmReset, setConfirmReset] = useState(false);
 
   const totalPercent = allCourses.length
-    ? allCourses.reduce((sum, c) => sum + getCompletionPercent(c.id), 0) / allCourses.length
+    ? allCourses.reduce((sum, c) => sum + getCompletionPercent(c.id, getTotalSteps(c)), 0) / allCourses.length
     : 0;
 
-  const startedCourses = allCourses.filter((c) => getCompletionPercent(c.id) > 0);
+  const startedCourses = allCourses.filter((c) => getCompletionPercent(c.id, getTotalSteps(c)) > 0);
   const hasAnyProgress = startedCourses.length > 0;
 
   const encouragement = () => {
@@ -75,7 +79,7 @@ export default function DashboardPage() {
       ) : (
         <div className={styles.courseGrid}>
           {allCourses.map((course) => {
-            const percent = getCompletionPercent(course.id);
+            const percent = getCompletionPercent(course.id, getTotalSteps(course));
             const lastLessonId = progress.lastAccessed[course.id];
             const linkTarget = lastLessonId
               ? `/course/${course.id}/lesson/${lastLessonId}`
