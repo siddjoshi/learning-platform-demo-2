@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { allCourses } from '../data/courses';
 import { useProgress } from '../hooks/useProgress';
-import ProgressTracker from '../components/Progress/ProgressTracker';
+import { ProgressTracker } from '../components/Progress/ProgressTracker';
 import { ProgressBar } from '../components/Progress/ProgressBar';
 import { Button } from '../components/common/Button';
 import styles from './DashboardPage.module.css';

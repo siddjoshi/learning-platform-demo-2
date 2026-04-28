@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { allCourses } from '../data/courses';
 import { useProgress } from '../hooks/useProgress';
-import CourseList from '../components/Course/CourseList';
+import { CourseList } from '../components/Course/CourseList';
 import { Button } from '../components/common/Button';
 import styles from './HomePage.module.css';
 

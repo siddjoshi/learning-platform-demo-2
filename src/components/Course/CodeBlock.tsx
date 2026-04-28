@@ -22,9 +22,13 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ code, language }) => {
     return () => clearTimeout(timer);
   }, [copied]);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+    } catch {
+      // Clipboard API may fail on HTTP or when permissions are denied
+    }
   };
 
   const grammar = Prism.languages[language] || Prism.languages.markup;

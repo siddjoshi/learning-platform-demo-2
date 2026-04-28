@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import type { UserProgress } from '../types/course';
 import {
   getProgress,
@@ -10,12 +10,7 @@ import {
 export function useProgress() {
   const [progress, setProgress] = useState<UserProgress>(getProgress);
 
-  function update(next: UserProgress) {
-    setProgress(next);
-    saveProgress(next);
-  }
-
-  function markStepComplete(courseId: string, stepId: string) {
+  const markStepComplete = useCallback((courseId: string, stepId: string) => {
     setProgress((prev) => {
       const steps = prev.completedSteps[courseId] ?? [];
       if (steps.includes(stepId)) return prev;
@@ -34,10 +29,12 @@ export function useProgress() {
       saveProgress(next);
       return next;
     });
-  }
+  }, []);
 
-  function setLastAccessed(courseId: string, lessonId: string) {
+  const setLastAccessed = useCallback((courseId: string, lessonId: string) => {
     setProgress((prev) => {
+      if (prev.lastAccessed[courseId] === lessonId) return prev;
+
       const next: UserProgress = {
         ...prev,
         lastAccessed: { ...prev.lastAccessed, [courseId]: lessonId },
@@ -45,12 +42,12 @@ export function useProgress() {
       saveProgress(next);
       return next;
     });
-  }
+  }, []);
 
-  function resetProgress() {
+  const resetProgress = useCallback(() => {
     clearProgress();
     setProgress({ completedSteps: {}, lastAccessed: {}, startedAt: {} });
-  }
+  }, []);
 
   function getCompletionPercent(courseId: string, totalSteps: number): number {
     return getCourseCompletionPercent(progress, courseId, totalSteps);

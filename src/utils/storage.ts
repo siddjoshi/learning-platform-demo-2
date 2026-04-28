@@ -6,22 +6,45 @@ function defaultProgress(): UserProgress {
   return { completedSteps: {}, lastAccessed: {}, startedAt: {} };
 }
 
+function isValidProgress(data: unknown): data is UserProgress {
+  if (!data || typeof data !== 'object') return false;
+  const obj = data as Record<string, unknown>;
+  return (
+    typeof obj.completedSteps === 'object' &&
+    obj.completedSteps !== null &&
+    typeof obj.lastAccessed === 'object' &&
+    obj.lastAccessed !== null &&
+    typeof obj.startedAt === 'object' &&
+    obj.startedAt !== null
+  );
+}
+
 export function getProgress(): UserProgress {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultProgress();
-    return JSON.parse(raw) as UserProgress;
+    const parsed: unknown = JSON.parse(raw);
+    if (!isValidProgress(parsed)) return defaultProgress();
+    return parsed;
   } catch {
     return defaultProgress();
   }
 }
 
 export function saveProgress(progress: UserProgress): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // QuotaExceededError or SecurityError — silently degrade
+  }
 }
 
 export function clearProgress(): void {
-  localStorage.removeItem(STORAGE_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // SecurityError in restricted environments
+  }
 }
 
 export function isStepCompleted(

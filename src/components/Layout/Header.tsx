@@ -16,16 +16,20 @@ export function Header() {
           <span>🤖</span>
           <span>Copilot Academy</span>
         </Link>
-        <nav className={styles.nav}>
-          {navLinks.map(({ to, label }) => (
-            <Link
-              key={to}
-              to={to}
-              className={`${styles.navLink} ${location.pathname === to ? styles.navLinkActive : ''}`}
-            >
-              {label}
-            </Link>
-          ))}
+        <nav className={styles.nav} aria-label="Main navigation">
+          {navLinks.map(({ to, label }) => {
+            const isActive = location.pathname === to;
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>

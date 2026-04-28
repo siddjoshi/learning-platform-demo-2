@@ -9,6 +9,7 @@ interface LessonViewProps {
   courseId: string;
   completedSteps: string[];
   onStepComplete: (stepId: string) => void;
+  currentStep?: number;
 }
 
 function StepExercise({ exercise }: { exercise: NonNullable<Step['exercise']> }) {
@@ -33,7 +34,11 @@ function StepExercise({ exercise }: { exercise: NonNullable<Step['exercise']> })
   );
 }
 
-export function LessonView({ lesson, completedSteps, onStepComplete }: LessonViewProps) {
+export function LessonView({ lesson, completedSteps, onStepComplete, currentStep }: LessonViewProps) {
+  const stepsToRender = currentStep !== undefined
+    ? [lesson.steps[currentStep]].filter(Boolean)
+    : lesson.steps;
+
   return (
     <div>
       <div className={styles.lessonHeader}>
@@ -42,7 +47,7 @@ export function LessonView({ lesson, completedSteps, onStepComplete }: LessonVie
       </div>
 
       <div>
-        {lesson.steps.map((step) => {
+        {stepsToRender.map((step) => {
           const isCompleted = completedSteps.includes(step.id);
 
           return (

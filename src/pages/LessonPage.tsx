@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { allCourses } from '../data/courses';
 import { useProgress } from '../hooks/useProgress';
 import { useCourse } from '../hooks/useCourse';
-import Sidebar from '../components/Layout/Sidebar';
-import LessonView from '../components/Course/LessonView';
-import StepNavigator from '../components/Course/StepNavigator';
+import { Sidebar } from '../components/Layout/Sidebar';
+import { LessonView } from '../components/Course/LessonView';
+import { StepNavigator } from '../components/Course/StepNavigator';
 import { Button } from '../components/common/Button';
 import styles from './LessonPage.module.css';
 
@@ -13,6 +13,14 @@ export default function LessonPage() {
   const { courseId, lessonId } = useParams<{ courseId: string; lessonId: string }>();
   const { progress, markStepComplete, setLastAccessed } = useProgress();
   const { course, lesson, nextLesson, prevLesson } = useCourse(allCourses, courseId, lessonId);
+
+  // All hooks MUST be above conditional returns (Rules of Hooks)
+  const [currentStep, setCurrentStep] = useState(0);
+
+  // Reset step index when lesson changes
+  useEffect(() => {
+    setCurrentStep(0);
+  }, [lessonId]);
 
   // Track last accessed lesson
   useEffect(() => {
@@ -38,6 +46,7 @@ export default function LessonPage() {
   }
 
   const completedSteps = progress.completedSteps[course.id] ?? [];
+  const totalSteps = lesson.steps.length;
 
   const handleStepComplete = (stepId: string) => {
     markStepComplete(course.id, stepId);
@@ -65,17 +74,25 @@ export default function LessonPage() {
         <h1 className={styles.lessonTitle}>{lesson.title}</h1>
         <p className={styles.lessonDesc}>{lesson.description}</p>
 
-        {/* Lesson content */}
+        {/* Lesson content — show current step only */}
         <LessonView
           lesson={lesson}
           courseId={course.id}
           completedSteps={completedSteps}
           onStepComplete={handleStepComplete}
+          currentStep={currentStep}
         />
 
         {/* Step-level navigation */}
         <div className={styles.stepNav}>
-          <StepNavigator />
+          <StepNavigator
+            currentStep={currentStep}
+            totalSteps={totalSteps}
+            onPrev={() => setCurrentStep((s) => s - 1)}
+            onNext={() => setCurrentStep((s) => s + 1)}
+            canGoPrev={currentStep > 0}
+            canGoNext={currentStep < totalSteps - 1}
+          />
         </div>
 
         {/* Lesson-level prev / next */}

@@ -20,7 +20,14 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   const containerClass = [styles.container, styles[size]].join(' ');
 
   const bar = (
-    <div className={containerClass}>
+    <div
+      className={containerClass}
+      role="progressbar"
+      aria-valuenow={Math.round(clamped)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={`${Math.round(clamped)}% complete`}
+    >
       <div className={fillClass} style={{ width: `${clamped}%` }} />
     </div>
   );

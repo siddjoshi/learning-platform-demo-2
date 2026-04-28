@@ -24,11 +24,13 @@ export function StepNavigator({
         ← Previous
       </Button>
 
-      <div className={styles.dots}>
+      <div className={styles.dots} role="group" aria-label="Step progress">
         {Array.from({ length: totalSteps }, (_, i) => (
           <span
             key={i}
             className={`${styles.dot} ${i === currentStep ? styles.dotActive : ''}`}
+            role="img"
+            aria-label={`Step ${i + 1} of ${totalSteps}${i === currentStep ? ' (current)' : ''}`}
           />
         ))}
       </div>
