@@ -2,10 +2,12 @@ import { useParams, Link } from 'react-router-dom';
 import { allCourses } from '../data/courses';
 import { useProgress } from '../hooks/useProgress';
 import { useCourse } from '../hooks/useCourse';
-import Badge from '../components/common/Badge';
-import Button from '../components/common/Button';
-import ProgressBar from '../components/Progress/ProgressBar';
 import styles from './CoursePage.module.css';
+
+function getTotalSteps(courseId: string) {
+  const course = allCourses.find((item) => item.id === courseId);
+  return course?.lessons.reduce((sum, lesson) => sum + lesson.steps.length, 0) ?? 0;
+}
 
 export default function CoursePage() {
   const { courseId } = useParams<{ courseId: string }>();
@@ -19,23 +21,15 @@ export default function CoursePage() {
         <p className={styles.notFoundText}>
           The course you're looking for doesn't exist or may have been moved.
         </p>
-        <Link to="/">
-          <Button variant="primary">Back to Home</Button>
-        </Link>
+        <Link to="/" className={styles.ctaButton}>Back to Home</Link>
       </div>
     );
   }
 
-  const percent = getCompletionPercent(course.id);
+  const percent = getCompletionPercent(course.id, getTotalSteps(course.id));
   const completedSteps = progress.completedSteps[course.id] ?? [];
   const lastLessonId = progress.lastAccessed[course.id];
   const hasStarted = percent > 0;
-
-  const difficultyVariant = (d: string) => {
-    if (d === 'Beginner') return 'success' as const;
-    if (d === 'Intermediate') return 'warning' as const;
-    return 'info' as const;
-  };
 
   const isLessonComplete = (lessonId: string) => {
     const lesson = course.lessons.find((l) => l.id === lessonId);
@@ -55,10 +49,10 @@ export default function CoursePage() {
         <div className={styles.headerContent}>
           <h1 className={styles.title}>{course.title}</h1>
           <div className={styles.meta}>
-            <Badge text={course.difficulty} variant={difficultyVariant(course.difficulty)} />
+            <span className={styles.difficultyPill}>{course.difficulty}</span>
             <span className={styles.metaItem}>⏱ {course.duration}</span>
             <span className={styles.metaItem}>
-              📝 {course.lessons.length} lesson{course.lessons.length !== 1 && 's'}
+              📝 {course.lessons.length} section{course.lessons.length !== 1 && 's'}
             </span>
           </div>
           <p className={styles.description}>{course.description}</p>
@@ -70,15 +64,20 @@ export default function CoursePage() {
             </div>
           )}
           {hasStarted && (
-            <div style={{ marginTop: 'var(--space-4)', maxWidth: 320 }}>
-              <ProgressBar percent={percent} size="sm" showLabel />
+            <div className={styles.progressSection}>
+              <div className={styles.progressHeader}>
+                <span>Report completion</span>
+                <span>{percent}%</span>
+              </div>
+              <div className={styles.progressTrack}>
+                <div className={styles.progressFill} style={{ width: `${percent}%` }} />
+              </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Lessons */}
-      <h2 className={styles.lessonsHeading}>Lessons</h2>
+      <h2 className={styles.lessonsHeading}>Report sections</h2>
       <ol className={styles.lessonsList}>
         {course.lessons.map((lesson, idx) => {
           const complete = isLessonComplete(lesson.id);
@@ -88,11 +87,11 @@ export default function CoursePage() {
                 to={`/course/${course.id}/lesson/${lesson.id}`}
                 className={styles.lessonCard}
               >
-                <span className={complete ? styles.lessonNumberCompleted : styles.lessonNumber}>
-                  {complete ? '✓' : idx + 1}
-                </span>
-                <div className={styles.lessonInfo}>
-                  <div className={styles.lessonTitle}>{lesson.title}</div>
+                  <span className={complete ? styles.lessonNumberCompleted : styles.lessonNumber}>
+                    {complete ? '✓' : idx + 1}
+                  </span>
+                  <div className={styles.lessonInfo}>
+                    <div className={styles.lessonTitle}>{lesson.title}</div>
                   <div className={styles.lessonDesc}>{lesson.description}</div>
                 </div>
                 <span className={styles.lessonMeta}>{lesson.duration}</span>
@@ -105,10 +104,8 @@ export default function CoursePage() {
 
       {/* CTA */}
       <div className={styles.ctaArea}>
-        <Link to={`/course/${course.id}/lesson/${ctaLessonId}`}>
-          <Button variant="primary" size="lg">
-            {hasStarted ? 'Continue Learning' : 'Start Course'}
-          </Button>
+        <Link to={`/course/${course.id}/lesson/${ctaLessonId}`} className={styles.ctaButton}>
+          {hasStarted ? 'Continue reading' : 'Start report'}
         </Link>
       </div>
     </div>

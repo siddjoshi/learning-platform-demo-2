@@ -2,20 +2,22 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { allCourses } from '../data/courses';
 import { useProgress } from '../hooks/useProgress';
-import ProgressTracker from '../components/Progress/ProgressTracker';
-import ProgressBar from '../components/Progress/ProgressBar';
-import Button from '../components/common/Button';
 import styles from './DashboardPage.module.css';
+
+function getTotalSteps(courseId: string) {
+  const course = allCourses.find((item) => item.id === courseId);
+  return course?.lessons.reduce((sum, lesson) => sum + lesson.steps.length, 0) ?? 0;
+}
 
 export default function DashboardPage() {
   const { progress, resetProgress, getCompletionPercent } = useProgress();
   const [confirmReset, setConfirmReset] = useState(false);
 
   const totalPercent = allCourses.length
-    ? allCourses.reduce((sum, c) => sum + getCompletionPercent(c.id), 0) / allCourses.length
+    ? allCourses.reduce((sum, c) => sum + getCompletionPercent(c.id, getTotalSteps(c.id)), 0) / allCourses.length
     : 0;
 
-  const startedCourses = allCourses.filter((c) => getCompletionPercent(c.id) > 0);
+  const startedCourses = allCourses.filter((c) => getCompletionPercent(c.id, getTotalSteps(c.id)) > 0);
   const hasAnyProgress = startedCourses.length > 0;
 
   const encouragement = () => {
@@ -53,29 +55,40 @@ export default function DashboardPage() {
         <span>{msg.text}</span>
       </div>
 
-      {/* Summary tracker */}
       <div className={styles.trackerSection}>
-        <ProgressTracker courses={allCourses} progress={progress} />
+        <div className={styles.summaryGrid}>
+          <div className={styles.summaryCard}>
+            <div className={styles.summaryLabel}>Overall completion</div>
+            <div className={styles.summaryValue}>{Math.round(totalPercent)}%</div>
+          </div>
+          <div className={styles.summaryCard}>
+            <div className={styles.summaryLabel}>Reports started</div>
+            <div className={styles.summaryValue}>{startedCourses.length}</div>
+          </div>
+          <div className={styles.summaryCard}>
+            <div className={styles.summaryLabel}>Tracked findings</div>
+            <div className={styles.summaryValue}>
+              {Object.values(progress.completedSteps).reduce((sum, steps) => sum + steps.length, 0)}
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Per-course progress */}
-      <h2 className={styles.coursesHeading}>Course Progress</h2>
+      <h2 className={styles.coursesHeading}>Report progress</h2>
 
       {!hasAnyProgress ? (
         <div className={styles.emptyState}>
           <span className={styles.emptyIcon}>📚</span>
-          <div className={styles.emptyTitle}>No courses started yet</div>
+          <div className={styles.emptyTitle}>No report sections started yet</div>
           <p className={styles.emptyText}>
-            Jump into a course to start tracking your progress.
+            Open the market research report to start tracking your reading progress.
           </p>
-          <Link to="/">
-            <Button variant="primary">Browse Courses</Button>
-          </Link>
+          <Link to="/" className={styles.primaryAction}>Browse report</Link>
         </div>
       ) : (
         <div className={styles.courseGrid}>
           {allCourses.map((course) => {
-            const percent = getCompletionPercent(course.id);
+            const percent = getCompletionPercent(course.id, getTotalSteps(course.id));
             const lastLessonId = progress.lastAccessed[course.id];
             const linkTarget = lastLessonId
               ? `/course/${course.id}/lesson/${lastLessonId}`
@@ -87,7 +100,9 @@ export default function DashboardPage() {
                   <span className={styles.cardIcon}>{course.icon}</span>
                   <span className={styles.cardTitle}>{course.title}</span>
                 </div>
-                <ProgressBar percent={percent} size="sm" showLabel />
+                <div className={styles.progressTrack}>
+                  <div className={styles.progressFill} style={{ width: `${percent}%` }} />
+                </div>
                 <span className={styles.cardStatus}>
                   {percent === 0
                     ? 'Not started'
@@ -96,10 +111,8 @@ export default function DashboardPage() {
                       : `${Math.round(percent)}% complete`}
                 </span>
                 <div className={styles.cardActions}>
-                  <Link to={linkTarget}>
-                    <Button variant={percent > 0 && percent < 100 ? 'primary' : 'secondary'} size="sm">
-                      {percent === 0 ? 'Start' : percent === 100 ? 'Review' : 'Continue'}
-                    </Button>
+                  <Link to={linkTarget} className={styles.primaryAction}>
+                    {percent === 0 ? 'Start' : percent === 100 ? 'Review' : 'Continue'}
                   </Link>
                 </div>
               </div>
@@ -108,20 +121,19 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Reset */}
       {hasAnyProgress && (
         <div className={styles.resetSection}>
           <h3 className={styles.resetHeading}>Reset Progress</h3>
           <p className={styles.resetDesc}>
-            This will clear all your progress across every course. This action cannot be undone.
+            This will clear all tracked progress for the market research report. This action cannot be undone.
           </p>
-          <Button
-            variant={confirmReset ? 'primary' : 'ghost'}
-            size="sm"
+          <button
+            type="button"
+            className={confirmReset ? styles.primaryActionButton : styles.secondaryActionButton}
             onClick={handleReset}
           >
             {confirmReset ? 'Confirm Reset — Are you sure?' : 'Reset All Progress'}
-          </Button>
+          </button>
         </div>
       )}
     </div>

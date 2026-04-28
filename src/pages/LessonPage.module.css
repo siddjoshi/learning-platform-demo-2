@@ -15,6 +15,51 @@
   height: calc(100vh - var(--header-height));
 }
 
+.sidebarCard {
+  padding: var(--space-5);
+}
+
+.sidebarEyebrow {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-fg-subtle);
+  margin-bottom: var(--space-2);
+}
+
+.sidebarTitle {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-4);
+}
+
+.sidebarList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sidebarLink,
+.sidebarLinkActive {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-fg-default);
+  text-decoration: none;
+}
+
+.sidebarLink {
+  background: transparent;
+}
+
+.sidebarLinkActive {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-fg);
+  font-weight: var(--font-weight-semibold);
+}
+
 .content {
   flex: 1;
   min-width: 0;
@@ -62,6 +107,70 @@
 /* Step navigation area */
 .stepNav {
   margin-top: var(--space-8);
+}
+
+.stepSummary {
+  margin-bottom: var(--space-4);
+  color: var(--color-fg-muted);
+}
+
+.stepCards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stepCard {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--color-bg-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.stepCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.stepNumber {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-fg-subtle);
+  margin-bottom: var(--space-1);
+}
+
+.stepTitle {
+  font-size: var(--font-size-lg);
+}
+
+.stepContent {
+  white-space: pre-line;
+  color: var(--color-fg-muted);
+  line-height: var(--line-height-relaxed);
+}
+
+.markButton,
+.markButtonDone {
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.markButton {
+  background: var(--color-accent-fg);
+  color: var(--color-fg-on-emphasis);
+}
+
+.markButtonDone {
+  background: var(--color-success-subtle);
+  color: var(--color-success-fg);
 }
 
 /* Lesson-level prev/next */
