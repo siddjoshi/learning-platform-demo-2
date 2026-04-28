@@ -87,7 +87,7 @@ export default function LessonPage() {
                   <div className={styles.stepCardHeader}>
                     <div>
                       <div className={styles.stepNumber}>Finding {index + 1}</div>
-                      <h2 className={styles.stepTitle}>{step.title}</h2>
+                      <h3 className={styles.stepTitle}>{step.title}</h3>
                     </div>
                     <button
                       type="button"
